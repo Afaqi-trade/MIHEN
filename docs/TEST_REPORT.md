@@ -262,3 +262,5 @@ Tam 19 UI akışını kapsayan `44746949560` / `091bd62` koşusu, paylaşımlı 
 ## Ar-Ge yeniden doğrulama — 29 Kasım 2026
 
 `46190016139` (`3e1b30a`): Xcode 26.6 / iPhone 17 Pro iOS 26.4.1, **107 başarılı, 1 başarısız, 0 atlanan**. Önceki dört UI hatasından üçü düzelmiş, haftalık gözden geçirme testi kapanış düğmesi için test yardımcısının pencere konumunu yanlış yorumlaması nedeniyle başarısız olmuştur. Kayıtta düğmenin daha sonra gerçekten basıldığı ve testin devam ettiği görülür. `e0759c2`, kapanış düğmesine kimlik ekler ve kapanışı ayrıca doğrular; bunun sonucu ayrı `46193210866` koşusuyla değerlendirilecektir. Bu koşu başarılı olarak sunulmaz. Özet ve araç zinciri `evidence/46190016139/` altındadır.
+
+`46193210866` (`e0759c2`): aynı iPhone 17 Pro / iOS 26.4.1 ortamında **103 başarılı, 0 başarısız, 0 atlanan**. Haftalık gözden geçirme ekranını açıp seçim yaptıktan sonra kapatma, hedef süreyi kaydetme, haftalık odak, rutin ve beslenme akışı geçti. Bu odaklı koşu, yeni takvim veya oruç raporu senaryolarının sonucunu temsil etmez. Özet ve ekranlar `evidence/46193210866/` altındadır.
