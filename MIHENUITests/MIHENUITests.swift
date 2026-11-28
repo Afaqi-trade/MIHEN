@@ -1,6 +1,15 @@
 import XCTest
 
 final class MIHENUITests: XCTestCase {
+    @MainActor func testCalendarDateCellsExposeBothCalendars() throws {
+        let app = start()
+        app.tabBars.buttons["Takvim"].tap()
+        let day = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "calendar.day.")).firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 10))
+        reveal(day, in: app)
+        XCTAssertTrue(day.label.contains("Hicri"))
+        capture(app, name: "MIHEN-Calendar-DateCells-TR")
+    }
     @MainActor func testCalendarShowsHijriInMonthAndWeek() throws {
         let app = start()
         app.tabBars.buttons["Takvim"].tap()
