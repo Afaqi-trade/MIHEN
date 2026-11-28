@@ -47,6 +47,6 @@ TestFlight başlangıcı: [Hesap sahibinin adımları](docs/TESTFLIGHT_OWNER_STE
 
 16 Kasım ürün incelemesi: birim tutarlı hedef dağılımı ve aşamalar; geçmişi koruyan rutin duraklatma; kaynakları ayrı hedef/Sağlık katkıları; namaz ayarını kapsayan sürümlü yedek; kısmi emeği gösteren Bugün ve geri alma; üç aşamalı açık şablon seçimi; haftalık kararlar; kapsamı seçilen PDF/CSV raporları; yardım ve büyük yazıya uyarlanan yerleşim. [Önceliklere göre uygulama haritası](docs/PRODUCT_REVIEW_IMPLEMENTATION.md), [ilk iPhone/kullanıcı deneme protokolü](docs/USABILITY_ACCEPTANCE_TR.md). Mevcut sekiz alan ve local-first yapı korunur; 17 Kasım geliştirmesinde V1 sabit tutularak ek varlıklar için V2 migration eklendi.
 
-[Güncel 46 gerçek uygulama ekranı](docs/screenshots/CURRENT.md). Taşınabilir HTML/ZIP galeri yerel `.build-results/MIHEN_Current_Screens_20261120.*` çıktılarındadır.
+[Gerçek uygulama ekranları ve sürüm bilgileri](docs/screenshots/CURRENT.md). Taşınabilir HTML/ZIP galeri yerel `.build-results/MIHEN_Current_Screens_20261120.*` çıktılarındadır.
 
 20 Kasım: [yol haritası uygulama/kabul kaydı](docs/ROADMAP_EXECUTION.md). Yönetici özeti raporu, kapasite, bağımsız rutin oturumu, öğün ve plan/gerçekleşen, şablon haftası, yerel şehir listesi ve yeni selamlama/tasarım dili 100/0 yol haritası koşusunda doğrulandı. Tam UI matrisi ve fiziksel cihaz kabulü ayrı kayıttır.
