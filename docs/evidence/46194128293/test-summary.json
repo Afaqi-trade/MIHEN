@@ -1,0 +1,46 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "E0B854D2-81CF-4830-AA25-9752A5B8962A",
+        "deviceName" : "MIHEN Small Accessibility",
+        "modelName" : "iPhone SE (3rd generation)",
+        "osBuildNumber" : "23E254a",
+        "osVersion" : "26.4.1",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 0,
+      "passedTests" : 105,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "MIHEN · Built with macOS 26.7.2",
+  "expectedFailures" : 0,
+  "failedTests" : 0,
+  "finishTime" : 1795904294.268,
+  "passedTests" : 105,
+  "result" : "Passed",
+  "skippedTests" : 0,
+  "startTime" : 1795903857.653,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+
+  ],
+  "title" : "Test - MIHEN",
+  "topInsights" : [
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "66% of duration",
+      "text" : "2 longest test runs with outlier durations exceeding 3.20s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 105
+}
