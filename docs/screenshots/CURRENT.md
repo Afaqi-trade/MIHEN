@@ -1,5 +1,7 @@
 # Güncel uygulama ekranları
 
+29 Kasım: `46193897059` / `5258527` koşusunda geçen senaryolardan [Hicri aylık takvim](../evidence/46193897059/MIHEN-Calendar-Hijri-Month-TR.png), [Hicri haftalık takvim](../evidence/46193897059/MIHEN-Calendar-Hijri-Week-TR.png) ve [planlanan/tutulan oruç günlük raporu](../evidence/46193897059/MIHEN-Daily-Fasting-Report-TR.png). Koşunun toplamı 105/1/0; haftalık görev tarihi hatası sonraki sürümde düzeltilerek yeniden sınanıyor. Aylık tarih seçici görselden sonra eklenmiştir.
+
 29 Kasım: `46192814197` / `0b8862c` simülatöründen [Hicri günlü aylık takvim](../evidence/46192814197/MIHEN-Calendar-Hijri-Month-TR.png) ve **geçen oruç senaryosundan** [tutulan oruç günlük raporu](../evidence/46192814197/MIHEN-Daily-Fasting-Report-TR.png). Bu koşuda diğer iki test başarısızdır (104/2/0); haftalık tarih düzeltmesi ve takvim testi yeni koşuda doğrulanacaktır. Görseller daha sonraki tarih seçici ve rapor kartı değişikliklerinden öncedir.
 
 29 Kasım: `46193210866` / `e0759c2` iPhone simülatöründe **103 başarılı / 0 başarısız** odaklı koşudan [Rutin oturumu](../evidence/46193210866/MIHEN-Routine-Run-TR.png) ve [Hedef süre ayarı](../evidence/46193210866/MIHEN-Target-Time-TR.png). Bu koşu yeni takvim ve oruç raporlarını içermez.
