@@ -1,5 +1,7 @@
 # Güncel uygulama ekranları
 
+29 Kasım: `46194832926` / `6268d95`, **103 başarılı / 0 başarısız**: [Seçilen güne eklenen ve yeniden açılışta korunan kişisel görev](../evidence/46194832926/MIHEN-Weekly-Own-Task-TR.png). Bu, önceki koşularda saptanan haftalık tarih hatası düzeltildikten sonraki simülatör görüntüsüdür.
+
 29 Kasım: `46193897059` / `5258527` koşusunda geçen senaryolardan [Hicri aylık takvim](../evidence/46193897059/MIHEN-Calendar-Hijri-Month-TR.png), [Hicri haftalık takvim](../evidence/46193897059/MIHEN-Calendar-Hijri-Week-TR.png) ve [planlanan/tutulan oruç günlük raporu](../evidence/46193897059/MIHEN-Daily-Fasting-Report-TR.png). Koşunun toplamı 105/1/0; haftalık görev tarihi hatası sonraki sürümde düzeltilerek yeniden sınanıyor. Aylık tarih seçici görselden sonra eklenmiştir.
 
 29 Kasım: `46192814197` / `0b8862c` simülatöründen [Hicri günlü aylık takvim](../evidence/46192814197/MIHEN-Calendar-Hijri-Month-TR.png) ve **geçen oruç senaryosundan** [tutulan oruç günlük raporu](../evidence/46192814197/MIHEN-Daily-Fasting-Report-TR.png). Bu koşuda diğer iki test başarısızdır (104/2/0); haftalık tarih düzeltmesi ve takvim testi yeni koşuda doğrulanacaktır. Görseller daha sonraki tarih seçici ve rapor kartı değişikliklerinden öncedir.
