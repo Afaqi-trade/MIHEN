@@ -162,8 +162,7 @@ struct WeeklyPlanScreen: View {
     @State private var selected = Date()
     @State private var weeklyNote = ""
     @State private var deciding = false
-    @State private var addingTask = false
-    @State private var taskDay = Date()
+    @State private var taskDay: WeeklyTaskDay?
     @State private var editingTask: PlannedTaskRecord?
     private var days: [Date] {
         let start = store.engine.calendar.dateInterval(of: .weekOfYear, for: selected)!.start
@@ -199,7 +198,7 @@ struct WeeklyPlanScreen: View {
                                 .accessibilityIdentifier("weekly.edit." + task.id)
                         }
                     }
-                    Button { taskDay = day; addingTask = true } label: {
+                    Button { taskDay = WeeklyTaskDay(date: day) } label: {
                         Label(store.t("week.addTask"), systemImage: "plus.circle")
                     }.accessibilityIdentifier("weekly.add." + store.engine.key(day))
                 } header: { Text(day, format: .dateTime.weekday(.wide).day().month()) }
@@ -255,7 +254,7 @@ struct WeeklyPlanScreen: View {
             }
         }.navigationTitle(store.t("weekly.plan"))
             .sheet(isPresented: $deciding) { WeeklyDecisionScreen(rows: rows.filter { ["planned","partial"].contains($0.status) }) }
-            .sheet(isPresented: $addingTask, onDismiss: refreshWeek) { TaskEditor(startDate: taskDay) }
+            .sheet(item: $taskDay, onDismiss: refreshWeek) { day in TaskEditor(startDate: day.date) }
             .sheet(item: $editingTask, onDismiss: refreshWeek) { TaskEditor(task: $0) }
             .task(id: store.engine.key(days[0])) {
                 let engine = store.engine, start = days[0], end = days[6]
@@ -267,4 +266,8 @@ struct WeeklyPlanScreen: View {
         let engine = store.engine, start = days[0], end = days[6]
         store.change { engine.materialize(&$0, from: start, through: end) }
     }
+}
+private struct WeeklyTaskDay: Identifiable {
+    let id = UUID()
+    let date: Date
 }

@@ -27,6 +27,7 @@ on:
           - research
           - planning-calendar
           - weekly-regression
+          - weekly-own
 defaults:
   run:
     shell: bash

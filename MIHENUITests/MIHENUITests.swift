@@ -16,7 +16,12 @@ final class MIHENUITests: XCTestCase {
         app.tabBars.buttons["Plan"].tap()
         tap(app.buttons["plan.weekly"], in: app)
         let add = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "weekly.add.")).firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        let dayKey = String(add.identifier.dropFirst("weekly.add.".count))
         tap(add, in: app)
+        let selectedDay = app.descendants(matching: .any)["task.selected.date"].firstMatch
+        XCTAssertTrue(selectedDay.waitForExistence(timeout: 5))
+        XCTAssertEqual(selectedDay.value as? String, dayKey)
         replace(app.textFields["task.title"], with: "Bana özel haftalık adım")
         app.buttons["task.save"].tap()
         XCTAssertTrue(app.staticTexts["Bana özel haftalık adım"].waitForExistence(timeout: 10))
@@ -502,7 +507,9 @@ final class MIHENUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Planlı kayıtlar: 1"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Tutulan oruç kayıtları: 0"].waitForExistence(timeout: 10))
         app.tabBars.buttons["Takvim"].tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", "Kisisel oruc · Planlandı")).firstMatch.waitForExistence(timeout: 10))
+        let plannedFast = app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", "Kisisel oruc · Planlandı")).firstMatch
+        XCTAssertTrue(plannedFast.waitForExistence(timeout: 10))
+        reveal(plannedFast, in: app)
         capture(app, name: "MIHEN-Calendar-Planned-Fast-TR")
         app.tabBars.buttons["Plan"].tap()
         let status = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "fast.status.")).firstMatch
@@ -516,7 +523,9 @@ final class MIHENUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Planlı kayıtlar: 1"].waitForExistence(timeout: 10))
         capture(app, name: "MIHEN-Fasting-TR")
         app.tabBars.buttons["Takvim"].tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", "Kisisel oruc · Tutuldu")).firstMatch.waitForExistence(timeout: 10))
+        let observedFast = app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", "Kisisel oruc · Tutuldu")).firstMatch
+        XCTAssertTrue(observedFast.waitForExistence(timeout: 10))
+        reveal(observedFast, in: app)
         capture(app, name: "MIHEN-Calendar-Observed-Fast-TR")
         app.tabBars.buttons["İlerleme"].tap()
         tap(app.buttons["progress.reports"], in: app)

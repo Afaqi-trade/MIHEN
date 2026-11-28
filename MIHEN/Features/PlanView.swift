@@ -289,19 +289,28 @@ struct TaskEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: PlannedTaskRecord
     private let inferArea: Bool
+    private let selectedDay: Date?
     @State private var hasEnd = false
     @State private var details = false
     @State private var hasEstimate = false
     @State private var estimatedMinutes = 20.0
-    init(task: PlannedTaskRecord? = nil, goalID: String? = nil, domainID: String? = nil, routineMode: Bool = false, routineWeekdays: [Int]? = nil, startDate: Date = Date()) {
+    init(task: PlannedTaskRecord? = nil, goalID: String? = nil, domainID: String? = nil, routineMode: Bool = false, routineWeekdays: [Int]? = nil, startDate: Date? = nil) {
         inferArea = task == nil && domainID == nil && goalID == nil
-        _draft = State(initialValue: task ?? .init(domainID: domainID ?? "learning", goalID: goalID, start: startDate, recurrence: routineMode ? (routineWeekdays == nil ? "daily" : "weekly") : "none", isHabit: routineMode, weekdays:routineWeekdays ?? []))
+        selectedDay = task == nil ? startDate : nil
+        _draft = State(initialValue: task ?? .init(domainID: domainID ?? "learning", goalID: goalID, start: startDate ?? Date(), recurrence: routineMode ? (routineWeekdays == nil ? "daily" : "weekly") : "none", isHabit: routineMode, weekdays:routineWeekdays ?? []))
         _hasEnd = State(initialValue: task?.end != nil)
         _details = State(initialValue: task != nil)
     }
     var body: some View {
         NavigationStack {
             Form {
+                if selectedDay != nil {
+                    LabeledContent(store.t("start.date"), value: draft.start.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: store.locale, calendar: store.engine.calendar, timeZone: store.engine.timeZone)))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(store.t("start.date"))
+                        .accessibilityIdentifier("task.selected.date")
+                        .accessibilityValue(store.engine.key(draft.start))
+                }
                 TextField(store.t("title"), text: Binding(get: { store.taskTitle(draft.title) }, set: { draft.title = $0 })).autocorrectionDisabled().accessibilityIdentifier("task.title")
                 Text(store.t("task.quick.explanation")).font(.footnote)
                 DisclosureGroup(isExpanded: $details) {
