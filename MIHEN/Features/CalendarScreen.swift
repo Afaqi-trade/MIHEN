@@ -109,7 +109,7 @@ private struct CalendarMonthGrid: View {
             HStack {
                 Button { changeMonth(-1) } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.previousMonth"))
                 Spacer()
-                Text(month.start, format: .dateTime.month(.wide).year()).font(.headline)
+                DatePicker(store.t("date"), selection: $selected, displayedComponents: .date).datePickerStyle(.compact).labelsHidden()
                 Spacer()
                 Button { changeMonth(1) } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.nextMonth"))
             }
