@@ -93,6 +93,7 @@ struct CalendarScreen: View {
 
 private struct CalendarMonthGrid: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Binding var selected: Date
     private var month: DateInterval { store.engine.calendar.dateInterval(of: .month, for: selected)! }
     private var offset: Int {
@@ -113,23 +114,41 @@ private struct CalendarMonthGrid: View {
                 Spacer()
                 Button { changeMonth(1) } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.nextMonth"))
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 7), spacing: 4) {
-                ForEach(0..<7, id: \.self) { index in Text(symbols[index]).font(.caption.weight(.semibold)).frame(maxWidth: .infinity) }
-                ForEach(0..<offset, id: \.self) { _ in Color.clear.frame(height: 1).accessibilityHidden(true) }
-                ForEach(monthDays, id: \.self) { day in
-                    Button { selected = day } label: {
-                        VStack(spacing: 2) {
-                            Text(String(store.engine.calendar.component(.day, from: day))).font(.body)
-                            Text(String(store.engine.hijriCalendar.component(.day, from: store.engine.addingDays(store.preferences.hijriOffset, to: day)))).font(.caption2).foregroundStyle(.secondary)
-                        }.frame(maxWidth: .infinity, minHeight: 44)
-                            .background(store.engine.key(day) == store.engine.key(selected) ? Color.mihenGreen.opacity(0.15) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
-                    }.buttonStyle(.plain)
-                        .accessibilityLabel(accessibilityDate(day))
-                        .accessibilityAddTraits(store.engine.key(day) == store.engine.key(selected) ? .isSelected : [])
-                        .accessibilityIdentifier("calendar.day." + store.engine.key(day))
+            if dynamicTypeSize.isAccessibilitySize {
+                Text(store.t("calendar.hijri.list")).font(.caption).foregroundStyle(.secondary)
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    ForEach(monthDays, id: \.self) { day in
+                        Button { selected = day } label: {
+                            HStack(alignment: .top) {
+                                Text(accessibilityDate(day)).fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 8)
+                                if store.engine.key(day) == store.engine.key(selected) { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.mihenGreen) }
+                            }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.vertical, 6)
+                        }.buttonStyle(.plain)
+                            .accessibilityLabel(accessibilityDate(day))
+                            .accessibilityAddTraits(store.engine.key(day) == store.engine.key(selected) ? .isSelected : [])
+                            .accessibilityIdentifier("calendar.day." + store.engine.key(day))
+                    }
+                }
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 7), spacing: 4) {
+                    ForEach(0..<7, id: \.self) { index in Text(symbols[index]).font(.caption.weight(.semibold)).frame(maxWidth: .infinity) }
+                    ForEach(0..<offset, id: \.self) { _ in Color.clear.frame(height: 1).accessibilityHidden(true) }
+                    ForEach(monthDays, id: \.self) { day in
+                        Button { selected = day } label: {
+                            VStack(spacing: 2) {
+                                Text(String(store.engine.calendar.component(.day, from: day))).font(.body)
+                                Text(String(store.engine.hijriCalendar.component(.day, from: store.engine.addingDays(store.preferences.hijriOffset, to: day)))).font(.caption2).foregroundStyle(.secondary)
+                            }.frame(maxWidth: .infinity, minHeight: 44)
+                                .background(store.engine.key(day) == store.engine.key(selected) ? Color.mihenGreen.opacity(0.15) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
+                        }.buttonStyle(.plain)
+                            .accessibilityLabel(accessibilityDate(day))
+                            .accessibilityAddTraits(store.engine.key(day) == store.engine.key(selected) ? .isSelected : [])
+                            .accessibilityIdentifier("calendar.day." + store.engine.key(day))
+                    }
                 }
             }
-            Text(store.t("calendar.hijri.legend")).font(.caption).foregroundStyle(.secondary)
+            if !dynamicTypeSize.isAccessibilitySize { Text(store.t("calendar.hijri.legend")).font(.caption).foregroundStyle(.secondary) }
         }
     }
     private func changeMonth(_ value: Int) {

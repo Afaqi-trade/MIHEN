@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,re
-rows='''report.nutrition.planned.food|Planlanan enerji alımı|Planned energy intake
+rows='''calendar.hijri.list|Miladi ve Hicri tarihler birlikte listelenir.|Gregorian and Hijri dates are listed together.
+report.nutrition.planned.food|Planlanan enerji alımı|Planned energy intake
 report.nutrition.planned.water|Planlanan su|Planned water
 report.nutrition.planned.energyBurned|Planlanan egzersiz enerjisi|Planned exercise energy
 calendar.otherRecords|Diğer plan ve kayıtlar|Other plans and records

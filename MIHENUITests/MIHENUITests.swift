@@ -13,7 +13,9 @@ final class MIHENUITests: XCTestCase {
     @MainActor func testCalendarShowsHijriInMonthAndWeek() throws {
         let app = start()
         app.tabBars.buttons["Takvim"].tap()
-        XCTAssertTrue(app.staticTexts["Küçük sayı Hicri günü gösterir. Tarihler hesaplamaya ve ayarlarınıza göre değişebilir."].waitForExistence(timeout: 10))
+        let legend = app.staticTexts["Küçük sayı Hicri günü gösterir. Tarihler hesaplamaya ve ayarlarınıza göre değişebilir."]
+        let accessibleList = app.staticTexts["Miladi ve Hicri tarihler birlikte listelenir."]
+        XCTAssertTrue(legend.waitForExistence(timeout: 10) || accessibleList.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH %@", "Hicri takvim:")).firstMatch.exists)
         capture(app, name: "MIHEN-Calendar-Hijri-Month-TR")
         tap(app.buttons["Haftalık"], in: app)

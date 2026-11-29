@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "calendar.hijri.list": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miladi ve Hicri tarihler birlikte listelenir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gregorian and Hijri dates are listed together."
+          }
+        }
+      }
+    },
     "report.nutrition.planned.food": {
       "localizations": {
         "tr": {
