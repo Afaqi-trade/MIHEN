@@ -1,5 +1,7 @@
 # Güncel uygulama ekranları
 
+29 Kasım: `46194859706` / `6268d95` birleşik gerçek simülatör koşusu **106 başarılı / 0 başarısız / 0 atlanan**. [Haftalık kişisel görev](../evidence/46194859706/Weekly-Own-Task.png), [Hicri aylık takvim](../evidence/46194859706/Calendar-Hijri-Month.png), [Hicri haftalık takvim](../evidence/46194859706/Calendar-Hijri-Week.png), [planlanan oruç](../evidence/46194859706/Calendar-Planned-Fast.png), [tutulan oruç](../evidence/46194859706/Calendar-Observed-Fast.png) ve [günlük oruç raporu](../evidence/46194859706/Daily-Fasting-Report.png). Sonraki değişiklik yalnızca erişilebilirlik boyutunda aylık görünümü düzenler; normal boyutlu bu ekranlar aynı akışları gösterir.
+
 29 Kasım: `46194128293` / `8eac710`, küçük iPhone ve en büyük erişilebilirlik yazısında **105/0/0**: [Aylık takvim · büyük yazı](../evidence/46194128293/MIHEN-Calendar-Hijri-LargeText-TR.png). Görünümün devamı kaydırılır; VoiceOver ve bütün hücreler ayrıca doğrulanmamıştır.
 
 29 Kasım: `46194832926` / `6268d95`, **103 başarılı / 0 başarısız**: [Seçilen güne eklenen ve yeniden açılışta korunan kişisel görev](../evidence/46194832926/MIHEN-Weekly-Own-Task-TR.png). Bu, önceki koşularda saptanan haftalık tarih hatası düzeltildikten sonraki simülatör görüntüsüdür.
