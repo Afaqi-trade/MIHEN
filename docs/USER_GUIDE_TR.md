@@ -18,7 +18,7 @@ Haftalık planlama'da günler ve o günlere ait kendi görevlerin önce görün�
 
 ## Takvim ve Hicri tarih
 
-Takvim gününde oruç planlarının “Planlandı” veya “Tutuldu” durumunu, diğer plan ve kayıtlarını görebilirsin. Aylık tabloda küçük rakam Hicri günü, seçilen günün altında ise Hicri tarih görünür; haftalık görünümde Hicri tarihler günlerin altında yer alır. Hesap Umm al-Qura takvimi ve uygulamadaki Hicri düzeltme ayarını kullanır; resmî yerel takvimden farklı olabilir.
+Takvim gününde oruç planlarının “Planlandı” veya “Tutuldu” durumunu, diğer plan ve kayıtlarını görebilirsin. Aylık tabloda küçük rakam Hicri günü, seçilen günün altında ise Hicri tarih görünür; haftalık görünümde Hicri tarihler günlerin altında yer alır. En büyük erişilebilirlik yazı boyutlarında aylık günler okunabilir bir dikey listeye dönüşür. Hesap Umm al-Qura takvimi ve uygulamadaki Hicri düzeltme ayarını kullanır; resmî yerel takvimden farklı olabilir.
 
 ## Rutinler
 

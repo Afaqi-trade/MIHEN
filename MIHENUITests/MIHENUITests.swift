@@ -5,6 +5,7 @@ final class MIHENUITests: XCTestCase {
         let app = start()
         app.tabBars.buttons["Takvim"].tap()
         let day = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "calendar.day.")).firstMatch
+        for _ in 0..<8 { if day.exists { break }; app.swipeUp() }
         XCTAssertTrue(day.waitForExistence(timeout: 10))
         reveal(day, in: app)
         XCTAssertTrue(day.label.contains("Hicri"))
