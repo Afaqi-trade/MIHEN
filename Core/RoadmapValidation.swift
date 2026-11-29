@@ -40,7 +40,10 @@ extension BackupDocument {
                 let values=row.value.split(separator:",").compactMap { Int($0) }
                 try check(!values.isEmpty && values.count <= 4 && values.count == row.value.split(separator:",").count && Set(values).count == values.count && values.allSatisfy { (10...2000).contains($0) })
             case "dhikr.haptics": try check(["true","false"].contains(row.value))
-            default: throw PlanError.invalid("validation.data")
+            default:
+                guard row.key.hasPrefix("qada.certainty.") else { throw PlanError.invalid("validation.data") }
+                let activityID = String(row.key.dropFirst("qada.certainty.".count))
+                try check(["estimated", "exact"].contains(row.value) && activities.contains(activityID) && self.activities.contains { $0.id == activityID && $0.kind == "qadaDebt" })
             }
         }
     }

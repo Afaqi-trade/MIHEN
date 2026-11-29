@@ -370,6 +370,8 @@ final class MIHENUITests: XCTestCase {
         tap(app.buttons["spiritual.qada"], in: app)
         tap(app.descendants(matching: .any)["qada.kind"].firstMatch, in: app)
         app.buttons["Takip edilecek miktar ekle"].tap()
+        tap(app.descendants(matching: .any)["qada.certainty"].firstMatch, in: app)
+        tap(app.buttons["Tahmini"], in: app)
         replace(app.textFields["amount"], with: "10")
         tap(app.buttons["qada.save"], in: app)
         tap(app.descendants(matching: .any)["qada.kind"].firstMatch, in: app)
@@ -378,6 +380,9 @@ final class MIHENUITests: XCTestCase {
         tap(app.buttons["qada.save"], in: app)
         for _ in 0..<3 { app.swipeDown() }
         XCTAssertEqual(app.staticTexts["qada.remaining.fajr"].label, "8")
+        let certaintyRecord = app.staticTexts["Miktarın niteliği: Tahmini"]
+        reveal(certaintyRecord, in: app)
+        XCTAssertTrue(certaintyRecord.exists)
         capture(app, name: "MIHEN-Qada-TR")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()

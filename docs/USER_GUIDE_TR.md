@@ -38,7 +38,7 @@ Paylaş düğmesinde dışa aktarılacak alanları seç. Kişisel alan notları 
 
 Namaz ekranı önce vakitleri gösterir. Başlangıç konumu İstanbul merkezidir: 41.0082 / 28.9784, Europe/Istanbul, Türkiye yaklaşık hesap. Konum ve hesap ayarlarını açarak koordinat, saat dilimi, yöntem ve ayrı ikindi tercihini değiştir. Konum elle seçilir; GPS kullanılmaz. Kaydet, ayarı cihaz ve widget için saklar; yeni JSON yedeği ayarı da içerir. Türkiye hesabı resmî canlı Diyanet verisi değildir; yerel takvimle fark olabilir. Hesaplanamayan kutup koşullarında vakit uydurulmaz.
 
-Plan → Manevi takip → Kaza namazı ekranında başlangıç miktarını vakit bazında ekle, sonra kılınan miktarı kaydet. Yaşa göre otomatik borç hesaplanmaz. + düğmesi seçili kayıt tarihinde bir kılınan miktar ekler; son eklenen kaydı Geri al ile düzeltebilirsin. Borçtan fazla gerçekleşme veya geçersiz borç silme reddedilir. Vitir görünümü isteğe bağlıdır; gizlemek kayıt silmez.
+Plan → Manevi takip → Kaza namazı ekranında başlangıç miktarını vakit bazında ekle; istersen miktarı tahmini veya kesin olarak işaretle. Önceden girilmiş kayıtlar “Belirtilmedi” görünür; bu işaret borç hesabını değiştirmez. Sonra kılınan miktarı kaydet. Yaşa göre otomatik borç hesaplanmaz. + düğmesi seçili kayıt tarihinde bir kılınan miktar ekler; son eklenen kaydı Geri al ile düzeltebilirsin. Borçtan fazla gerçekleşme veya geçersiz borç silme reddedilir. Vitir görünümü isteğe bağlıdır; gizlemek kayıt silmez.
 
 ## Beslenme, Sağlık ve dijital denge
 

@@ -80,9 +80,24 @@ extension BackupDocument {
         let journalIDs=Set(journals.map(\.id))
         reviewResponses.removeAll { !journalIDs.contains($0.journalID) }
         goalSupports.removeAll { !goalIDs.contains($0.goalID) || !taskIDs.contains($0.taskID) }
+        let qadaDebtIDs = Set(activities.filter { $0.kind == "qadaDebt" }.map(\.id))
+        options.removeAll { option in
+            guard option.key.hasPrefix("qada.certainty.") else { return false }
+            return !qadaDebtIDs.contains(String(option.key.dropFirst("qada.certainty.".count)))
+        }
     }
     public func option(_ key: String, fallback: String = "") -> String { options.first { $0.key == key }?.value ?? fallback }
     public mutating func setOption(_ key: String, value: String) {
         options.removeAll { $0.key == key };options.append(.init(key:key,value:value))
+    }
+    public func qadaCertainty(_ activityID: String) -> String {
+        option("qada.certainty." + activityID, fallback: "unspecified")
+    }
+    public mutating func setQadaCertainty(_ activityID: String, value: String) throws {
+        guard activities.contains(where: { $0.id == activityID && $0.kind == "qadaDebt" }),
+              ["unspecified", "estimated", "exact"].contains(value) else { throw PlanError.invalid("validation.data") }
+        let key = "qada.certainty." + activityID
+        options.removeAll { $0.key == key }
+        if value != "unspecified" { options.append(.init(key: key, value: value)) }
     }
 }

@@ -1,5 +1,7 @@
 # Bilinen sınırlar
 
+29 Kasım: Kaza başlangıç kaydı için isteğe bağlı tahmini/kesin niteliği yeni bir uygulama seçeneği olarak saklanır; eski kayıtlar belirtilmemiş kalır. Eski uygulama sürümleri bu yeni seçeneği tanımadığından bu özellik kullanılmış bir veri deposunu veya yedeği açamayabilir. Sürüm düşürmeden önce yükseltme öncesi ayrı yedeği saklayın. Kaza miktarı düzeltmeleri için ayrı değişiklik günlüğü henüz yoktur.
+
 Güncelleme: 17 Kasım 2026. Son geliştirme kaynağı uzak doğrulamada; kesin koşu sonucu TEST_REPORT içinde ayrıca belirtilir. Ürün incelemesi sonrası güncel davranış aşağıdadır; uzak doğrulama TEST_REPORT.md içindeki commit ve kapsamla birlikte okunmalıdır. Önceki sınırların tarihsel dökümü history/KNOWN_LIMITATIONS_20261115.md içindedir; güncel özellik listesi olarak kullanılmaz.
 
 | Konu | Kaynaktaki güncel davranış | Açık kabul sınırı |

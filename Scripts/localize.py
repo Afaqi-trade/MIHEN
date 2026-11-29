@@ -1,6 +1,11 @@
 from pathlib import Path
 import json,re
-rows='''planning.advanced|Ayrıntılı seçenekler|Advanced options
+rows='''qada.certainty|Miktarın niteliği|Amount certainty
+qada.certainty.unspecified|Belirtilmedi|Not specified
+qada.certainty.estimated|Tahmini|Estimated
+qada.certainty.exact|Kesin|Exact
+qada.certainty.help|Bu seçim yalnızca kendi kaydının niteliğini belirtir; miktarı değiştirmez.|This only labels your own entry; it does not change the amount.
+planning.advanced|Ayrıntılı seçenekler|Advanced options
 planning.advanced.help|İstersen süre, ara sonuç ve destek adımı ayarlarını aç.|Open time, milestones and supporting step options if you wish.
 planning.advanced.active|Önceden seçtiğin ayrıntılar bu plana uygulanacak. Kontrol etmek için ayrıntıları aç.|Your previously selected options will apply. Open the details to review them.
 routine.steps.empty|Henüz adım yok. İstediğinde ekleyebilirsin.|No steps yet. You can add them whenever you wish.

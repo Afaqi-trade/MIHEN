@@ -98,7 +98,7 @@ extension BackupDocument {
         let goals=Set(goals.filter { $0.domainIDs.contains(where:areas.contains) }.map(\.id))
         result.goalProgress.removeAll { !goals.contains($0.goalID) }
         if !areas.contains("learning") { result.readings=[];result.memorizationReviews=[] }
-        if !areas.contains("spiritual") { result.dhikr=[];result.fasts=[] }
+        if !areas.contains("spiritual") { result.dhikr=[];result.fasts=[];result.options.removeAll { $0.key.hasPrefix("qada.certainty.") } }
         if !areas.contains("health") { result.nutritionPlans=[] }
         result.journals=includeNotes ? result.journals.filter { $0.domainID.map(areas.contains) ?? false } : []
         let journals=Set(result.journals.map(\.id))

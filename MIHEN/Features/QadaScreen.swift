@@ -5,6 +5,7 @@ struct QadaScreen: View {
     @State private var prayer = "fajr"
     @State private var kind = "qadaDone"
     @State private var amount = 1
+    @State private var certainty = "unspecified"
     @State private var date = Date()
     @State private var deleting: DomainActivityRecord?
     @State private var lastAdded: String?
@@ -32,6 +33,12 @@ struct QadaScreen: View {
             Section(store.t("activity.new")) {
                 Picker(store.t("qada.prayer"), selection: $prayer) { ForEach(prayers, id: \.self) { Text(store.t("prayer." + $0)).tag($0) } }
                 Picker(store.t("qada.kind.label"), selection: $kind) { ForEach(["qadaDebt", "qadaDone"], id: \.self) { Text(store.t("activity." + $0)).tag($0) } }.accessibilityIdentifier("qada.kind")
+                if kind == "qadaDebt" {
+                    Picker(store.t("qada.certainty"), selection: $certainty) {
+                        ForEach(["unspecified", "estimated", "exact"], id: \.self) { value in Text(store.t("qada.certainty." + value)).tag(value) }
+                    }.accessibilityIdentifier("qada.certainty")
+                    Text(store.t("qada.certainty.help")).font(.footnote).foregroundStyle(.secondary)
+                }
                 DatePicker(store.t("date"), selection: $date, displayedComponents: .date)
                 IntegerInput(title: "amount", value: $amount)
                 Button(store.t("save")) {
@@ -43,6 +50,7 @@ struct QadaScreen: View {
                     VStack(alignment: .leading) {
                         Text(store.t("prayer." + row.unit) + " · " + store.t("activity." + row.kind))
                         Text(row.amount.formatted(.number.locale(store.locale)))
+                        if row.kind == "qadaDebt" { Text(store.t("qada.certainty") + ": " + store.t("qada.certainty." + store.data.qadaCertainty(row.id))).font(.caption) }
                         Text(row.date, format: .dateTime.day().month().year())
                         Button(store.t("delete"), role: .destructive) { deleting = row }
                     }
@@ -59,7 +67,10 @@ struct QadaScreen: View {
     }
     private func add(prayer: String, kind: String, amount: Int) {
         let record = DomainActivityRecord(domainID: "spiritual", date: date, kind: kind, amount: Double(amount), unit: prayer)
-        if store.change({ $0.activities.append(record) }) { lastAdded = record.id }
+        if store.change({ data in
+            data.activities.append(record)
+            if kind == "qadaDebt" { try data.setQadaCertainty(record.id, value: certainty) }
+        }) { lastAdded = record.id; if kind == "qadaDebt" { certainty = "unspecified" } }
     }
 
 }
