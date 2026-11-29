@@ -417,6 +417,10 @@ final class MIHENUITests: XCTestCase {
         XCTAssertTrue(balance.waitForExistence(timeout:5))
         XCTAssertEqual(balance.value as? String, "8 Sabah")
         capture(app,name:"MIHEN-Reports-Qada-TR")
+        app.tabBars.buttons["Profil"].tap()
+        let compatibility = app.staticTexts["backup.qada.compatibility"]
+        reveal(compatibility, in: app)
+        XCTAssertTrue(compatibility.exists)
 
     }
     @MainActor func testNutritionPersistsManualCalories() throws {

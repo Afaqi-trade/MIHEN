@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,re
-rows='''qada.certainty|Miktarın niteliği|Amount certainty
+rows='''backup.qada.compatibility|Tahmini/kesin kaza kayıtları içeren yeni yedekler eski MİHEN sürümlerinde açılamayabilir. Önceki sürüme dönmeden önce eski yedeğini sakla.|Backups containing estimated or exact make-up prayer entries may not open in older MİHEN versions. Keep your earlier backup before reverting.
+qada.certainty|Miktarın niteliği|Amount certainty
 qada.certainty.unspecified|Belirtilmedi|Not specified
 qada.certainty.estimated|Tahmini|Estimated
 qada.certainty.exact|Kesin|Exact

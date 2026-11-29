@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "backup.qada.compatibility": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahmini/kesin kaza kayıtları içeren yeni yedekler eski MİHEN sürümlerinde açılamayabilir. Önceki sürüme dönmeden önce eski yedeğini sakla."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups containing estimated or exact make-up prayer entries may not open in older MİHEN versions. Keep your earlier backup before reverting."
+          }
+        }
+      }
+    },
     "qada.certainty": {
       "localizations": {
         "tr": {

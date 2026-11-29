@@ -95,6 +95,9 @@ struct SettingsScreen: View {
                 if lastExport > 0 { Text(store.t("backup.lastExport")); Text(Date(timeIntervalSince1970: lastExport), format: .dateTime.day().month().year().hour().minute()) }
                 else { Text(store.t("backup.none")) }
                 Text(store.t("backup.location.notice")).font(.footnote).foregroundStyle(.secondary)
+                if store.data.options.contains(where: { $0.key.hasPrefix("qada.certainty.") }) {
+                    Text(store.t("backup.qada.compatibility")).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("backup.qada.compatibility")
+                }
                 if exportSucceeded { Text(store.t("backup.exported")).foregroundStyle(Color.mihenGreen) }
                 Button(store.t("export.json")) { export(.json) }.buttonStyle(.borderedProminent)
                 DisclosureGroup(store.t("backup.details")) {

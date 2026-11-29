@@ -50,7 +50,7 @@ Apple Takvim aktarımı sistem editöründe tek etkinlik kopyasıdır; çift yö
 
 ## Yedek, gizlilik ve yardım
 
-Profil'de JSON yedek oluştur. Başarılı dışa aktarma zamanı görünür; dosyanın seçtiğin güvenli konumda saklandığını kontrol et. Bu durum dosyanın sonsuza kadar erişilebilir kaldığı garantisi değildir. JSON kayıtları, uygulama tercihlerini ve namaz ayarlarını içerir. CSV kayıt aktarımı namaz ayarını taşımaz; düzenlenebilir plan tablosu yalnızca hedef/görev ekler. Eski JSON/CSV yüklenirse mevcut namaz ayarı korunur. Ekran Süresi izinleri ve seçimi yeni cihazda yeniden kurulur. Dosyalar şifrelenmez; hassas kayıtlarını güvenli tut.
+Profil'de JSON yedek oluştur. Başarılı dışa aktarma zamanı görünür; dosyanın seçtiğin güvenli konumda saklandığını kontrol et. Bu durum dosyanın sonsuza kadar erişilebilir kaldığı garantisi değildir. JSON kayıtları, uygulama tercihlerini ve namaz ayarlarını içerir. CSV kayıt aktarımı namaz ayarını taşımaz; düzenlenebilir plan tablosu yalnızca hedef/görev ekler. Eski JSON/CSV yüklenirse mevcut namaz ayarı korunur. Ekran Süresi izinleri ve seçimi yeni cihazda yeniden kurulur. Tahmini/kesin kaza kayıtları içeren yeni yedekler eski uygulama sürümleriyle açılamayabilir; sürüm düşürmeden önce önceki sürümde alınmış ayrı yedeği sakla. Dosyalar şifrelenmez; hassas kayıtlarını güvenli tut.
 
 İçe aktarma önizleme/onay ister ve mevcut geçerli verinin son kurtarma kopyasını cihazda saklar. Bu, cihaz dışı yedeğin yerini tutmaz. Tüm verileri sil, kurtarma kopyasını da kaldırır. Kilit etkinse uygulama pasifleşince kilitlenir; kaydedilmemiş form kapanabilir. Uygulama değiştiricide pencerelerin üstünde yalnızca MİHEN örtüsü gösterilir. Cihaz kabul sınırları KNOWN_LIMITATIONS.md içindedir.
 
