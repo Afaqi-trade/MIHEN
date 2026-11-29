@@ -1,6 +1,6 @@
 # Güncel uygulama ekranları
 
-Kaza başlangıç miktarının tahmini/kesin seçimi, aşağıdaki `65f9680` ekranlarından sonraki `cdf4984` sürümünde eklenmiştir; bunun güncel simülatör görüntüsü ve test sonucu beklenmektedir.
+Kaza başlangıç miktarının tahmini/kesin seçimi `cdf4984` sürümünde eklendi. [Tahmini kaza kaydı](../evidence/46253712000/Qada-Estimated.png), [boş rutin](../evidence/46253717335/Routine-Empty.png) ve [sonradan adım eklenmiş rutin](../evidence/46253717335/Routine-Added-Later.png) gerçek simülatör görüntüleridir; ilgili koşular sırasıyla 107/0/0 ve 106/0/0 geçti. Yedek uyumluluk açıklaması sonraki sürümde eklendi.
 
 29 Kasım: `46251704745` / `65f9680`, küçük iPhone ve en büyük erişilebilirlik yazısında **106/0/0**: [Okunabilir dikey Miladi/Hicri tarih listesi](../evidence/46251704745/Calendar-Large-Readable.png). Görsel elle de incelendi; uzun tarihler kaydırılır. Gerçek cihaz VoiceOver kabulü ayrıca gereklidir.
 
