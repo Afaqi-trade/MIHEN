@@ -1,6 +1,25 @@
 import XCTest
 
 final class MIHENUITests: XCTestCase {
+    @MainActor func testRoutineCanBeCreatedBeforeAddingSteps() throws {
+        let app = start(persistent: true)
+        app.tabBars.buttons["Plan"].tap()
+        tap(app.buttons["plan.routines"], in: app)
+        tap(app.buttons["routine.add"], in: app)
+        replace(app.textFields["routine.title"], with: "Benim rutinim")
+        tap(app.buttons["routine.save"], in: app)
+        XCTAssertTrue(app.staticTexts["Henüz adım yok. İstediğinde ekleyebilirsin."].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["routine.start"].isEnabled)
+        capture(app, name: "MIHEN-Routine-Empty-TR")
+        tap(app.buttons["Adım ekle"], in: app)
+        tap(app.buttons["routine.step.add"], in: app)
+        replace(app.textFields["task.title"], with: "Rutin adımım")
+        tap(app.buttons["task.save"], in: app)
+        tap(app.buttons["routine.save"], in: app)
+        XCTAssertTrue(app.buttons["routine.start"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["routine.start"].isEnabled)
+        capture(app, name: "MIHEN-Routine-Added-Later-TR")
+    }
     @MainActor func testCalendarDateCellsExposeBothCalendars() throws {
         let app = start()
         app.tabBars.buttons["Takvim"].tap()
@@ -9,6 +28,8 @@ final class MIHENUITests: XCTestCase {
         XCTAssertTrue(day.waitForExistence(timeout: 10))
         reveal(day, in: app)
         XCTAssertTrue(day.label.contains("Hicri"))
+        XCTAssertGreaterThanOrEqual(day.frame.minX, app.frame.minX - 1)
+        XCTAssertLessThanOrEqual(day.frame.maxX, app.frame.maxX + 1)
         capture(app, name: "MIHEN-Calendar-DateCells-TR")
     }
     @MainActor func testCalendarShowsHijriInMonthAndWeek() throws {
@@ -214,6 +235,7 @@ final class MIHENUITests: XCTestCase {
         XCTAssertEqual(app.switches["routine.weekday.1"].value as? String,"0")
         XCTAssertEqual(app.switches["routine.weekday.2"].value as? String,"1")
         tap(app.buttons["weekday.all"],in:app)
+        tap(app.descendants(matching:.any)["routine.existing.open"].firstMatch,in:app)
         let task=app.switches["Planlı yürüyüş"]
         reveal(task,in:app);task.coordinate(withNormalizedOffset:CGVector(dx:0.9,dy:0.5)).tap()
         XCTAssertEqual(task.value as? String,"1")
@@ -333,6 +355,7 @@ final class MIHENUITests: XCTestCase {
         tap(app.descendants(matching: .any)["plan.routines"].firstMatch, in: app)
         tap(app.buttons["routine.add"], in: app)
         replace(app.textFields["routine.title"], with: "Sabah rutini")
+        tap(app.descendants(matching:.any)["routine.existing.open"].firstMatch,in:app)
         let routineTask = app.switches["Sabah yürüyüşü"]
         reveal(routineTask,in:app)
         routineTask.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
@@ -369,6 +392,14 @@ final class MIHENUITests: XCTestCase {
         reveal(app.staticTexts["goal.firstWeek.total"],in:app)
         XCTAssertTrue(app.staticTexts["goal.firstWeek.total"].exists)
         capture(app, name: "MIHEN-GoalSplit-TR")
+        let advanced = app.switches["goal.split.advanced"]
+        reveal(advanced, in: app)
+        XCTAssertEqual(advanced.value as? String, "0")
+        advanced.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(advanced.value as? String, "1")
+        XCTAssertTrue(app.buttons["Ayırabileceğim süre"].exists)
+        advanced.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(advanced.value as? String, "0")
         let suggestion = app.staticTexts["goal.split.suggestion"]
         reveal(suggestion,in:app)
         XCTAssertTrue(suggestion.exists)

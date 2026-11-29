@@ -13,6 +13,7 @@ struct GoalPlanningScreen: View {
     @State private var minutesPerUnit = 1.0
     @State private var supporting = false
     @State private var oldTasks=Set<String>()
+    @State private var advanced = false
     private func calculate() throws -> [PlannedAllocation] {
         guard let goal else { return [] }
         if byCapacity {
@@ -35,7 +36,7 @@ struct GoalPlanningScreen: View {
                 Section(store.t("planning.intention")) {
                     Text(goal.title).font(.headline)
                     Text(store.t("planning.noConversion")).font(.footnote)
-                    TextField(store.t("planning.milestone.placeholder"), text: $milestone).accessibilityIdentifier("goal.split.milestone")
+                    if advanced { TextField(store.t("planning.milestone.placeholder"), text: $milestone).accessibilityIdentifier("goal.split.milestone") }
                     Text(store.t("planning.next90")).font(.caption).foregroundStyle(.secondary)
                 }
                 Section(store.t("date")) {
@@ -49,6 +50,14 @@ struct GoalPlanningScreen: View {
                     }
                 }
                 FirstPlanningWeekSection(start: start, unit: goal.unit, proposal: proposal, problem: problem)
+                Section {
+                    Toggle(store.t("planning.advanced"), isOn: $advanced).accessibilityIdentifier("goal.split.advanced")
+                    Text(store.t("planning.advanced.help")).font(.footnote).foregroundStyle(.secondary)
+                    if !advanced && (byCapacity || createMilestones || !milestone.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
+                        Text(store.t("planning.advanced.active")).font(.footnote)
+                    }
+                }
+                if advanced {
                 Section(store.t("capacity.title")) {
                     Toggle(store.t("capacity.use"),isOn:$byCapacity)
                     NavigationLink(destination:CapacityScreen()) { Text(store.t("capacity.title")) }
@@ -75,6 +84,7 @@ struct GoalPlanningScreen: View {
                     }
                     Toggle(store.t("planning.saveMilestones"), isOn: $createMilestones)
                     Text(store.t("planning.milestones.help")).font(.footnote)
+                }
                 }
                 Section(store.t("planning.preview")) {
                     if let problem { Text(store.t(problem)).foregroundStyle(.secondary) }

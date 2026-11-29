@@ -107,12 +107,19 @@ private struct CalendarMonthGrid: View {
     }
     var body: some View {
         VStack(spacing: 10) {
-            HStack {
-                Button { changeMonth(-1) } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.previousMonth"))
-                Spacer()
-                DatePicker(store.t("date"), selection: $selected, displayedComponents: .date).datePickerStyle(.compact).labelsHidden()
-                Spacer()
-                Button { changeMonth(1) } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.nextMonth"))
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading) {
+                    DatePicker(store.t("date"), selection: $selected, displayedComponents: .date).datePickerStyle(.compact).labelsHidden()
+                    HStack { previousMonth; Spacer(); nextMonth }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack {
+                    previousMonth
+                    Spacer()
+                    DatePicker(store.t("date"), selection: $selected, displayedComponents: .date).datePickerStyle(.compact).labelsHidden()
+                    Spacer()
+                    nextMonth
+                }
             }
             if dynamicTypeSize.isAccessibilitySize {
                 Text(store.t("calendar.hijri.list")).font(.caption).foregroundStyle(.secondary)
@@ -153,6 +160,12 @@ private struct CalendarMonthGrid: View {
     }
     private func changeMonth(_ value: Int) {
         if let date = store.engine.calendar.date(byAdding: .month, value: value, to: month.start) { selected = date }
+    }
+    private var previousMonth: some View {
+        Button { changeMonth(-1) } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.previousMonth"))
+    }
+    private var nextMonth: some View {
+        Button { changeMonth(1) } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }.accessibilityLabel(store.t("calendar.nextMonth"))
     }
     private func accessibilityDate(_ day: Date) -> String {
         let formatter = DateFormatter()

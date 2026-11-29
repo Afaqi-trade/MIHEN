@@ -1,6 +1,11 @@
 from pathlib import Path
 import json,re
-rows='''calendar.hijri.list|Miladi ve Hicri tarihler birlikte listelenir.|Gregorian and Hijri dates are listed together.
+rows='''planning.advanced|Ayrıntılı seçenekler|Advanced options
+planning.advanced.help|İstersen süre, ara sonuç ve destek adımı ayarlarını aç.|Open time, milestones and supporting step options if you wish.
+planning.advanced.active|Önceden seçtiğin ayrıntılar bu plana uygulanacak. Kontrol etmek için ayrıntıları aç.|Your previously selected options will apply. Open the details to review them.
+routine.steps.empty|Henüz adım yok. İstediğinde ekleyebilirsin.|No steps yet. You can add them whenever you wish.
+routine.steps.addLater|Adım ekle|Add a step
+calendar.hijri.list|Miladi ve Hicri tarihler birlikte listelenir.|Gregorian and Hijri dates are listed together.
 report.nutrition.planned.food|Planlanan enerji alımı|Planned energy intake
 report.nutrition.planned.water|Planlanan su|Planned water
 report.nutrition.planned.energyBurned|Planlanan egzersiz enerjisi|Planned exercise energy

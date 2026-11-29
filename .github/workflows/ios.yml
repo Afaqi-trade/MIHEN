@@ -28,6 +28,7 @@ on:
           - planning-calendar
           - weekly-regression
           - weekly-own
+          - guided-simple
 defaults:
   run:
     shell: bash

@@ -19,7 +19,12 @@ struct RoutinesScreen: View {
             ForEach(store.data.routines) { routine in
                 Section {
                     let paused = store.engine.routineIsPaused(routine.id,in:store.data)
+                    let hasSteps = store.data.routineItems.contains { $0.routineID == routine.id }
                     if paused { Text(store.t("routine.paused")).foregroundStyle(.secondary) }
+                    if !hasSteps {
+                        Text(store.t("routine.steps.empty")).foregroundStyle(.secondary)
+                        Button(store.t("routine.steps.addLater")) { editing = routine }
+                    }
                     ForEach(store.data.routineItems.filter { $0.routineID == routine.id }.sorted { $0.rank < $1.rank }) { item in
                         if let occurrence = store.occurrences(on: Date()).first(where: { $0.taskID == item.taskID }), !paused {
                             OccurrenceRow(occurrence: occurrence)
@@ -28,7 +33,7 @@ struct RoutinesScreen: View {
                         }
                     }
                     NavigationLink(destination:RoutineRunScreen(routineID:routine.id)) { Text(store.t("routine.start")) }
-                        .disabled(!store.engine.routineIsAvailable(routine.id,on:Date(),in:store.data)).accessibilityIdentifier("routine.start")
+                        .disabled(!hasSteps || !store.engine.routineIsAvailable(routine.id,on:Date(),in:store.data)).accessibilityIdentifier("routine.start")
                     Text(store.t("routine.group.help")).font(.caption)
                     Menu {
                         Button(store.t("edit")) { editing = routine }
@@ -98,10 +103,12 @@ struct RoutineEditor: View {
                     }.onMove { selected.move(fromOffsets: $0, toOffset: $1) }.onDelete { selected.remove(atOffsets: $0) }
                     Button(store.t("routine.step.add")) { previousTasks = Set(store.data.tasks.map(\.id)); addStep = true }.accessibilityIdentifier("routine.step.add")
                 }
-                Section(store.t("routine.existing")) {
+                Section {
+                    DisclosureGroup(store.t("routine.existing")) {
                     ForEach(store.data.tasks.filter { !$0.archived || selected.contains($0.id) }) { task in
                         Toggle(store.taskTitle(task.title), isOn: Binding(get: { selected.contains(task.id) }, set: { if $0 { if !selected.contains(task.id) { selected.append(task.id) } } else { selected.removeAll { $0 == task.id } } }))
                     }
+                    }.accessibilityIdentifier("routine.existing.open")
                 }
                 Section(store.t("notifications")) {
                     Toggle(store.t("routine.reminder"), isOn: $reminder)
@@ -125,7 +132,7 @@ struct RoutineEditor: View {
                                 data.notificationPreferences.removeAll { $0.kind == "routine." + draft.id }
                                 if reminder { data.notificationPreferences.append(.init(kind: "routine." + draft.id, enabled: true, hour: parts.hour ?? 9, minute: parts.minute ?? 0)) }
                             }) { dismiss() }
-                        }.accessibilityIdentifier("routine.save").disabled(draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || selected.isEmpty || weekdays.isEmpty)
+                        }.accessibilityIdentifier("routine.save").disabled(draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || weekdays.isEmpty)
                     }
                 }
                 .onAppear {

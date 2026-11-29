@@ -1,6 +1,86 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "planning.advanced": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılı seçenekler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced options"
+          }
+        }
+      }
+    },
+    "planning.advanced.help": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstersen süre, ara sonuç ve destek adımı ayarlarını aç."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open time, milestones and supporting step options if you wish."
+          }
+        }
+      }
+    },
+    "planning.advanced.active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceden seçtiğin ayrıntılar bu plana uygulanacak. Kontrol etmek için ayrıntıları aç."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your previously selected options will apply. Open the details to review them."
+          }
+        }
+      }
+    },
+    "routine.steps.empty": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz adım yok. İstediğinde ekleyebilirsin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No steps yet. You can add them whenever you wish."
+          }
+        }
+      }
+    },
+    "routine.steps.addLater": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım ekle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a step"
+          }
+        }
+      }
+    },
     "calendar.hijri.list": {
       "localizations": {
         "tr": {
