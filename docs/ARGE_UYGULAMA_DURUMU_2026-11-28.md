@@ -2,6 +2,16 @@
 
 Bu belge `ARGE_URUN_INCELEMESI_2026-11-28.md` içindeki önceliklerin durumunu izler. “Uygulandı” cihaz ve kullanıcı araştırması kabulünün tamamlandığı anlamına gelmez.
 
+## 29 Kasım takip güncellemesi
+
+- Hedefin ilk yedi günü ve toplam önizlemesi, rutin oturumunda ara verip sürdürme, kısmi ilerlemeye dayanan haftalık gözden geçirme, rapor kapsamı ve beslenmede kayıt yokluğu açıklamaları uygulandı. Bildirim sistem izni kapalıysa ayara yönlendirme eklendi.
+- İstanbul için Diyanet'in yayımladığı iki kış tarihi bağımsız örnek olarak karşılaştırıldı; daha geniş şehir/yöntem/mevsim matrisi hâlâ tamamlanmış değildir.
+- Kullanıcının talebi üzerine haftalık plan, günlük oruç/beslenme plan-gerçekleşme raporları ve çift Hicri/Miladi takvim geliştirildi. Seçilen güne görev ekleme ve yeniden açma ayrı koşuda, ilgili dört arayüz akışı birleşik koşuda geçti: `46194832926` 103/0/0, `46194859706` 106/0/0. Gerçek ekranlar `screenshots/CURRENT.md` içindedir.
+- Küçük ekranda en büyük yazıda sayılar üst üste bindiği görsel olarak tespit edildi. `43245b8` erişilebilirlik yazısında dikey liste ekler; bu sürümün yeniden testi ve ekran incelemesi beklenir.
+- Yedek dosyasının gerçek iPhone'da güvenli ortamda geri yüklenmesi, Family Controls kısıtlama/geçici açma, bildirim teslimi, widget gün değişimi ve VoiceOver; ayrıca katılımcılı kullanım ve fiyat araştırması tamamlanmış sayılmaz. Sistem izni ve kişisel veriyi ilgilendiren bu kontroller simülatör sonuçlarıyla kanıtlanamaz.
+
+Aşağıdaki 28 Kasım tablosu o tarihteki tarihsel durumdur; daha sonra yapılanlar bu güncellemede ve `TEST_REPORT.md` içinde izlenir.
+
 | Öncelik | Durum | Yapılanlar ve açık kalanlar |
 |---|---|---|
 | P0 · Vakit widget güveni | Kısmen uygulandı | Şehir/özel konum, tarih ve İstanbul varsayılanı; yerel gece yarısı/vakit geçişleri. Küçük ve orta widget'ın yeni düzeni ile gerçek iPhone gün değişimi ve iOS yenilemesi ayrıca test edilmeli. |
