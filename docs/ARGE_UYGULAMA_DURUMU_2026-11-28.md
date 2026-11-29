@@ -4,7 +4,8 @@ Bu belge `ARGE_URUN_INCELEMESI_2026-11-28.md` içindeki önceliklerin durumunu i
 
 ## 29 Kasım takip güncellemesi
 
-- Hedefin ilk yedi günü ve toplam önizlemesi, rutin oturumunda ara verip sürdürme, kısmi ilerlemeye dayanan haftalık gözden geçirme, rapor kapsamı ve beslenmede kayıt yokluğu açıklamaları uygulandı. Bildirim sistem izni kapalıysa ayara yönlendirme eklendi.
+- Hedefin ilk yedi günü ve toplam önizlemesi ile isteğe bağlı ayrıntılı seçenekleri; boş rutini sonradan adımla tamamlama ve oturumda ara verip sürdürme; kısmi ilerlemeye dayanan haftalık gözden geçirme, rapor kapsamı ve beslenmede kayıt yokluğu açıklamaları uygulandı. Bu hedef/rutin akışları `46253717335` koşusunda 106/0/0 geçti. Bildirim sistem izni kapalıysa ayara yönlendirme eklendi.
+- Kaza başlangıç miktarları isteğe bağlı tahmini veya kesin olarak etiketlenebilir; önceki kayıtlar belirtilmemiştir. JSON/CSV ve silme testleri geçti, `46253712000` iOS koşusu 107/0/0 geçti. Miktar düzeltmeleri için ayrı değişiklik günlüğü hâlâ yoktur; eski sürüme dönüşte yeni nitelikleri içeren verilerin uyumluluk sınırı `KNOWN_LIMITATIONS.md` içindedir.
 - İstanbul için Diyanet'in yayımladığı iki kış tarihi bağımsız örnek olarak karşılaştırıldı; daha geniş şehir/yöntem/mevsim matrisi hâlâ tamamlanmış değildir.
 - Kullanıcının talebi üzerine haftalık plan, günlük oruç/beslenme plan-gerçekleşme raporları ve çift Hicri/Miladi takvim geliştirildi. Seçilen güne görev ekleme ve yeniden açma ayrı koşuda, ilgili dört arayüz akışı birleşik koşuda geçti: `46194832926` 103/0/0, `46194859706` 106/0/0. Gerçek ekranlar `screenshots/CURRENT.md` içindedir.
 - Küçük ekranda en büyük yazıda sayılar üst üste bindiği görsel olarak tespit edildi. `43245b8` erişilebilirlik yazısında dikey liste ekler; bu sürümün yeniden testi ve ekran incelemesi beklenir.
