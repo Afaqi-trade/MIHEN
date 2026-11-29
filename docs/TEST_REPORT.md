@@ -280,3 +280,5 @@ Tam 19 UI akışını kapsayan `44746949560` / `091bd62` koşusu, paylaşımlı 
 `46190178191` (`9006b1e`, Intel) iptal edilerek sonlandı; nihai iOS test özeti üretilemedi ve başarılı sayılmaz. Daha sonraki `46194859706` (`6268d95`, ARM), bildirim ayarı dahil sonraki uygulama kaynaklarıyla birleşik akışta 106/0/0 sonuç verdi. Bildirimin gerçek iPhone'da teslimi ve sistem izni akışı ayrı cihaz kabulü olarak açık kalır.
 
 `46249741797` (`43245b8`): erişilebilirlik koşusu **106/0/0** geçmesine rağmen görüntüde tarih seçici ve okların aynı satırı genişletmesi nedeniyle yatay kesilme görüldü. Bu ikinci görsel kusur otomatik testin eksikliği olarak kaydedildi; `65f9680` erişilebilirlik boyutunda üst kontrolleri dikey yerleştirir ve tarih satırının ekran sınırlarında kalmasını test eder. Yeniden doğrulama `46251704745` ile sürmektedir.
+
+`46249747872` (`43245b8`): normal yazı boyutundaki birleşik iOS koşusu **106/0/0** geçti. Büyük yazıda başlık kesilmesi bu koşunun kapsamı dışındadır; sonraki `65f9680` sürümü için ayrı erişilebilirlik ve birleşik koşular çalıştırılmıştır.
